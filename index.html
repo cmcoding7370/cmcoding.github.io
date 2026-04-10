@@ -1,5 +1,415 @@
-<html>
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>충남인재개발원 | 챗GPT와 생성형 AI 완전정복 심화과정</title>
+    <meta
+      name="description"
+      content="충남인재개발원 챗GPT와 생성형 AI 완전정복 심화과정 랜딩페이지입니다. 교육 목표, 커리큘럼, 일정, 신청 방법을 확인하세요."
+    />
+    <style>
+      :root {
+        --bg: #f4f8ff;
+        --text: #1a1f36;
+        --primary: #284bff;
+        --secondary: #00b3ff;
+        --card: #ffffff;
+        --muted: #5a6277;
+        --accent: #eef2ff;
+        --success: #1f9d62;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top right, #e8eeff 0%, var(--bg) 35%, #f9fbff 100%);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: min(1100px, 92%);
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(8px);
+        background: rgba(244, 248, 255, 0.8);
+        border-bottom: 1px solid #dde5ff;
+        z-index: 10;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+      }
+
+      .logo {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .logo span {
+        color: var(--primary);
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: var(--text);
+        margin-left: 16px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding: 84px 0 64px;
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 36px;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+      }
+
+      .badge {
+        display: inline-block;
+        background: var(--accent);
+        border: 1px solid #ccd8ff;
+        color: var(--primary);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+
+      h1 {
+        margin: 14px 0;
+        line-height: 1.2;
+        font-size: clamp(1.8rem, 4.3vw, 3rem);
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        color: var(--muted);
+        margin: 12px 0 24px;
+        font-size: 1.02rem;
+      }
+
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        box-shadow: 0 8px 20px rgba(40, 75, 255, 0.25);
+      }
+
+      .btn-secondary {
+        color: var(--primary);
+        border-color: #c8d4ff;
+        background: #fff;
+      }
+
+      .hero-card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 16px 30px rgba(34, 45, 88, 0.1);
+        border: 1px solid #dde6ff;
+      }
+
+      .hero-card h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+
+      .hero-card ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .hero-card li + li {
+        margin-top: 8px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      h2 {
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .section-intro {
+        margin-top: 0;
+        color: var(--muted);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid #e0e7ff;
+        border-radius: 14px;
+        padding: 20px;
+      }
+
+      .card h3 {
+        margin-top: 0;
+      }
+
+      .highlight {
+        color: var(--success);
+        font-weight: 700;
+      }
+
+      .timeline {
+        margin-top: 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .timeline-item {
+        background: #fff;
+        border: 1px solid #e1e8ff;
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .timeline-item strong {
+        color: var(--primary);
+      }
+
+      .faq {
+        display: grid;
+        gap: 10px;
+      }
+
+      details {
+        background: #fff;
+        border: 1px solid #e0e7ff;
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      footer {
+        border-top: 1px solid #dfe6ff;
+        padding: 24px 0 40px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 48px;
+        }
+      }
+    </style>
+  </head>
   <body>
-    Hello HTML!
+    <header>
+      <div class="container nav">
+        <div class="logo">충남인재개발원 <span>AI 심화과정</span></div>
+        <nav>
+          <a href="#about">과정소개</a>
+          <a href="#curriculum">커리큘럼</a>
+          <a href="#schedule">일정</a>
+          <a href="#apply">신청하기</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="badge">2026년 공직자 디지털 역량강화 과정</span>
+            <h1>챗GPT와 생성형 AI<br />완전정복 심화과정</h1>
+            <p>
+              정책기획, 민원응대, 보고서 작성, 데이터 분석까지.
+              <strong>실무 중심 실습형</strong>으로 생성형 AI를 안전하고 효과적으로 활용하는 방법을 배웁니다.
+            </p>
+            <div class="cta">
+              <a class="btn btn-primary" href="#apply">수강 신청하기</a>
+              <a class="btn btn-secondary" href="#curriculum">커리큘럼 보기</a>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <h3>과정 핵심 정보</h3>
+            <ul>
+              <li><strong>교육대상:</strong> 충청남도 공무원 및 공공기관 실무자</li>
+              <li><strong>교육형태:</strong> 오프라인 집합 + 실습 워크숍</li>
+              <li><strong>교육시간:</strong> 2일(총 14시간)</li>
+              <li><strong>교육장소:</strong> 충남인재개발원 강의동 AI Lab</li>
+              <li><strong>준비물:</strong> 노트북(권장), 기관 계정</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2>왜 이 과정을 들어야 할까요?</h2>
+          <p class="section-intro">
+            단순 사용법이 아닌, 공공분야에서 즉시 적용 가능한 <span class="highlight">프롬프트 설계 + 자동화 + 윤리·보안</span>까지 한 번에 학습합니다.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <h3>실무 즉시 적용</h3>
+              <p>보도자료, 업무보고, 공문 초안, 회의록 요약 등 반복 업무를 AI로 빠르게 처리합니다.</p>
+            </article>
+            <article class="card">
+              <h3>고급 활용 역량</h3>
+              <p>맞춤형 프롬프트, 멀티모달 입력, 업무별 템플릿 제작으로 결과 품질을 끌어올립니다.</p>
+            </article>
+            <article class="card">
+              <h3>안전한 도입 체계</h3>
+              <p>개인정보·저작권·환각 대응 등 공공영역에 필요한 생성형 AI 거버넌스 기준을 다룹니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="curriculum">
+        <div class="container">
+          <h2>심화 커리큘럼</h2>
+          <p class="section-intro">기초를 넘어 현업 문제 해결 중심으로 구성했습니다.</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Module 1.</strong> 최신 생성형 AI 트렌드와 공공부문 활용 전략
+            </div>
+            <div class="timeline-item">
+              <strong>Module 2.</strong> 챗GPT 심화 프롬프트 엔지니어링 (역할 부여, 제약 조건, 품질 검증)
+            </div>
+            <div class="timeline-item">
+              <strong>Module 3.</strong> 문서작성 자동화 실습 (보고서·회의록·민원응대 템플릿)
+            </div>
+            <div class="timeline-item">
+              <strong>Module 4.</strong> 생성형 AI와 데이터 분석 실습 (표/요약/인사이트 도출)
+            </div>
+            <div class="timeline-item">
+              <strong>Module 5.</strong> 생성형 AI 윤리·보안·법적 이슈 및 안전가이드
+            </div>
+            <div class="timeline-item">
+              <strong>Module 6.</strong> 부서별 적용과제 설계 및 액션플랜 발표
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule">
+        <div class="container">
+          <h2>교육 일정 안내</h2>
+          <p class="section-intro">기수별 일정은 내부 사정에 따라 변경될 수 있습니다.</p>
+          <div class="cards">
+            <article class="card">
+              <h3>1기</h3>
+              <p><strong>일정:</strong> 2026년 5월 14일(목)~15일(금)</p>
+              <p><strong>정원:</strong> 30명</p>
+              <p><strong>신청마감:</strong> 2026년 4월 30일(목)</p>
+            </article>
+            <article class="card">
+              <h3>2기</h3>
+              <p><strong>일정:</strong> 2026년 6월 18일(목)~19일(금)</p>
+              <p><strong>정원:</strong> 30명</p>
+              <p><strong>신청마감:</strong> 2026년 6월 5일(금)</p>
+            </article>
+            <article class="card">
+              <h3>3기</h3>
+              <p><strong>일정:</strong> 2026년 9월 10일(목)~11일(금)</p>
+              <p><strong>정원:</strong> 30명</p>
+              <p><strong>신청마감:</strong> 2026년 8월 28일(금)</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="apply">
+        <div class="container">
+          <h2>신청 방법</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>STEP 1. 과정 선택</h3>
+              <p>충남인재개발원 교육포털에서 “챗GPT와 생성형 AI 완전정복 심화과정”을 선택합니다.</p>
+            </article>
+            <article class="card">
+              <h3>STEP 2. 신청서 제출</h3>
+              <p>소속·직급·활용희망 업무를 입력하여 온라인 신청서를 제출합니다.</p>
+            </article>
+            <article class="card">
+              <h3>STEP 3. 확정 안내</h3>
+              <p>선발 결과 및 준비사항을 문자/이메일로 안내드립니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <h2>자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>AI를 처음 사용해도 수강 가능한가요?</summary>
+              <p>네. 기본 개념부터 단계적으로 진행하되, 심화 실습까지 이어지도록 설계되어 있습니다.</p>
+            </details>
+            <details>
+              <summary>개인 노트북이 꼭 필요한가요?</summary>
+              <p>권장사항입니다. 실습 효과를 위해 개인 노트북 지참을 추천드리며, 현장 공용 PC도 일부 제공됩니다.</p>
+            </details>
+            <details>
+              <summary>수료 기준은 어떻게 되나요?</summary>
+              <p>출석률 80% 이상 및 팀별 액션플랜 발표 참여 시 수료가 인정됩니다.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <strong>충남인재개발원</strong><br />
+        문의: 교육운영팀 041-000-0000 · aiacademy@cnhrd.kr<br />
+        © 2026 Chungnam Human Resources Development Institute. All rights reserved.
+      </div>
+    </footer>
   </body>
 </html>
